@@ -1,6 +1,6 @@
 # ReverseCuisine
 
-[![CI](https://github.com/tomysope/reverse-cuisine/actions/workflows/ci.yml/badge.svg)](https://github.com/tomysope/reverse-cuisine/actions/workflows/ci.yml)
+[![CI](https://github.com/tomysope/ReverseCuisine/actions/workflows/ci.yml/badge.svg)](https://github.com/tomysope/ReverseCuisine/actions/workflows/ci.yml)
 
 **Que cuisiner avec ce qu'il y a dans le frigo, et comment bien manger toute la semaine avec un petit budget.**
 
