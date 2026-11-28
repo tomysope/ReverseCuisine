@@ -1,0 +1,4 @@
+dist
+coverage
+.v1-backup
+package-lock.json

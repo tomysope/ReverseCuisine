@@ -1,0 +1,124 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 100%;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 650;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.topNav {
+  display: flex;
+  gap: 2px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.top svg {
+  width: 16px;
+  height: 16px;
+}
+.top:hover {
+  color: var(--text);
+  background: var(--surface-muted);
+}
+.top:global(.active) {
+  color: var(--text);
+  background: var(--surface-muted);
+}
+.count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.main {
+  padding: 32px 0 64px;
+}
+.tabBar {
+  display: none;
+}
+.loading {
+  min-height: 60vh;
+}
+
+@media (max-width: 720px) {
+  .topNav {
+    display: none;
+  }
+  .main {
+    padding: 20px 0 calc(96px + env(safe-area-inset-bottom));
+  }
+  .tabBar {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+  }
+  .tab {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 0;
+    color: var(--text-subtle);
+    font-size: 11px;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .tab svg {
+    width: 21px;
+    height: 21px;
+  }
+  .tab:global(.active) {
+    color: var(--primary);
+  }
+  .tab .count {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 6px);
+  }
+}

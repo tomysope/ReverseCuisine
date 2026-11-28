@@ -1,0 +1,48 @@
+.thumb {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.starter {
+  background: var(--tint-starter);
+  color: var(--ink-starter);
+}
+.main {
+  background: var(--tint-main);
+  color: var(--ink-main);
+}
+.dessert {
+  background: var(--tint-dessert);
+  color: var(--ink-dessert);
+}
+.card {
+  aspect-ratio: 5 / 2;
+}
+.card svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.85;
+}
+.hero {
+  height: 200px;
+}
+.hero svg {
+  width: 56px;
+  height: 56px;
+  opacity: 0.85;
+}
+.sm {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+}
+.sm svg {
+  width: 20px;
+  height: 20px;
+}
