@@ -16,6 +16,8 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
+  // Scripts Node (scraping…) : globals Node au lieu du navigateur.
+  { files: ["scripts/**/*.ts"], languageOptions: { globals: globals.node } },
   // Le routeur n'est pas un module de composants : le hot reload n'y est pas concerné.
   { files: ["src/app/router.tsx"], rules: { "react-refresh/only-export-components": "off" } },
 );

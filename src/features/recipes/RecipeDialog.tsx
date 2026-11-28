@@ -178,8 +178,18 @@ function RecipeDetail({
                   <span className={styles.check}>{have ? <Check /> : null}</span>
                   <span className={styles.name}>
                     {label}
-                    {raw && !key.startsWith("?") && <small> ({raw})</small>}
-                    {qty && <small className={styles.qty}>{scaleQty(qty, factor)}</small>}
+                    {recipe.source === "marmiton" ? (
+                      // Ligne d'origine : plus parlante que la quantité normalisée (« 1 boîte de pulpe »)
+                      raw &&
+                      normalize(raw) !== normalize(label) && (
+                        <small className={styles.qty}>{raw}</small>
+                      )
+                    ) : (
+                      <>
+                        {raw && !key.startsWith("?") && <small> ({raw})</small>}
+                        {qty && <small className={styles.qty}>{scaleQty(qty, factor)}</small>}
+                      </>
+                    )}
                   </span>
                   {have ? null : optional ? (
                     <span className={styles.state}>facultatif</span>
@@ -202,6 +212,14 @@ function RecipeDetail({
         </section>
         <section>
           <h3 className="eyebrow">Préparation</h3>
+          {steps.length === 0 && recipe.sourceUrl && (
+            <p className={styles.external}>
+              La préparation de cette recette est sur Marmiton.{" "}
+              <a href={recipe.sourceUrl} target="_blank" rel="noopener noreferrer">
+                Voir les étapes <ExternalLink />
+              </a>
+            </p>
+          )}
           <ol className={styles.steps}>
             {steps.map((step, i) => (
               <li key={i}>
@@ -223,7 +241,9 @@ function RecipeDetail({
               </li>
             ))}
           </ol>
-          <p className={styles.hint}>Touche une étape pour la cocher pendant que tu cuisines.</p>
+          {steps.length > 0 && (
+            <p className={styles.hint}>Touche une étape pour la cocher pendant que tu cuisines.</p>
+          )}
         </section>
       </div>
     </div>

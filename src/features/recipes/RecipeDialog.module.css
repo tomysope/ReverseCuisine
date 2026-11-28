@@ -188,3 +188,20 @@
     gap: 24px;
   }
 }
+.external {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.external a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 550;
+}
+.external svg {
+  width: 14px;
+  height: 14px;
+}

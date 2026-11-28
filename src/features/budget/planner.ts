@@ -40,7 +40,12 @@ export function eligibleRecipes(recipes: readonly Recipe[], s: PlannerSettings):
     (r) =>
       (r.category === "main" || (s.includeLightMeals && r.lightMeal)) &&
       (!s.quickOnly || (r.minutes ?? 99) <= 30) &&
-      r.ingredients.every(({ key }) => isBasic(key) || key in PRICES),
+      // Marmiton : seuls les plats principaux font un repas (pas les sauces ni les accompagnements)
+      (r.source !== "marmiton" || r.sourceCategory === "Plat principal") &&
+      // Prix connu pour chaque ingrédient à acheter (un assaisonnement inconnu facultatif ne bloque pas)
+      r.ingredients.every(
+        ({ key, optional }) => isBasic(key) || key in PRICES || (optional && key.startsWith("?")),
+      ),
   );
 }
 

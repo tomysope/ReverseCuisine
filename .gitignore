@@ -9,3 +9,6 @@ coverage
 *.tsbuildinfo
 # ancienne version vanilla JS (sauvegarde locale)
 .v1-backup
+
+# données récupérées par les scripts de scraping : jamais versionnées
+scripts/**/output/

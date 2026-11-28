@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo } from "react";
-import { RECIPES } from "@/data/recipes";
+import { CATALOG } from "@/data/catalog";
 import { selectOwnedKeys, useAppStore } from "@/store/useAppStore";
 import type { IngredientKey, Recipe } from "@/types";
 import {
@@ -11,7 +11,7 @@ import {
 } from "./planner";
 import { totalCost, type PricingContext } from "./pricing";
 
-const byId = new Map(RECIPES.map((r) => [r.id, r]));
+const byId = new Map(CATALOG.map((r) => [r.id, r]));
 
 /** État du menu de la semaine + actions (régénérer, changer un repas, modifier les réglages). */
 export function usePlanner() {
@@ -36,7 +36,7 @@ export function usePlanner() {
 
   const regenerate = useCallback(
     (next: PlannerSettings = useAppStore.getState().planner) => {
-      setPlan(generatePlan(RECIPES, next, ctx).map((r) => r.id));
+      setPlan(generatePlan(CATALOG, next, ctx).map((r) => r.id));
     },
     [ctx, setPlan],
   );
@@ -56,7 +56,7 @@ export function usePlanner() {
   );
 
   const swap = (index: number) =>
-    setPlan(swapMeal(plan, index, RECIPES, settings, ctx).map((r) => r.id));
+    setPlan(swapMeal(plan, index, CATALOG, settings, ctx).map((r) => r.id));
 
   const needs = useMemo(
     () => (valid ? planNeeds(plan, sessions) : new Map<IngredientKey, number>()),

@@ -25,8 +25,10 @@ export interface Recipe {
   lightMeal?: boolean;
   ingredients: RecipeIngredient[];
   steps: string[];
-  /** Champs propres aux recettes en ligne (TheMealDB). */
-  source?: "local" | "mealdb";
+  /** Origine : recettes intégrées, TheMealDB (en ligne) ou Marmiton (récupérées en local). */
+  source?: "local" | "mealdb" | "marmiton";
+  /** Catégorie d'origine (« Plat principal », « Accompagnement », « Sauce »…). */
+  sourceCategory?: string;
   image?: string;
   area?: string;
   videoUrl?: string;
