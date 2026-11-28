@@ -29,16 +29,16 @@ Application web (React + TypeScript) qui part de deux contraintes du quotidien :
 
 ## Stack technique
 
-| Outil                                                          | Pourquoi                                                                       |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **React 19 + TypeScript** (strict, `noUncheckedIndexedAccess`) | Typage de bout en bout, des données (recettes, prix) jusqu'aux composants      |
-| **Vite**                                                       | Dev server instantané, build optimisé avec découpage par page (`React.lazy`)   |
-| **React Router** (HashRouter)                                  | Déployable tel quel sur GitHub Pages, sans configuration serveur               |
-| **Zustand** + `persist`                                        | État global minimal, sauvegardé en `localStorage` et synchronisé entre onglets |
-| **CSS Modules** + design tokens                                | Styles scopés par composant, thème clair/sombre via variables CSS              |
-| **Vitest** + Testing Library                                   | Tests unitaires de la logique métier et tests de composants                    |
-| **ESLint** + **Prettier**                                      | Qualité et formatage homogènes                                                 |
-| **GitHub Actions**                                             | CI (lint, format, types, tests, build) et déploiement continu sur Pages        |
+| Outil                                                          | Pourquoi                                                                         |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **React 19 + TypeScript** (strict, `noUncheckedIndexedAccess`) | Typage de bout en bout, des données (recettes, prix) jusqu'aux composants        |
+| **Vite**                                                       | Dev server instantané, build optimisé avec découpage par page (`React.lazy`)     |
+| **React Router** (HashRouter)                                  | Le build fonctionne sur n'importe quel hébergement statique, sans config serveur |
+| **Zustand** + `persist`                                        | État global minimal, sauvegardé en `localStorage` et synchronisé entre onglets   |
+| **CSS Modules** + design tokens                                | Styles scopés par composant, thème clair/sombre via variables CSS                |
+| **Vitest** + Testing Library                                   | Tests unitaires de la logique métier et tests de composants                      |
+| **ESLint** + **Prettier**                                      | Qualité et formatage homogènes                                                   |
+| **GitHub Actions**                                             | CI à chaque push et pull request : lint, format, types, tests, build             |
 
 Aucune base de données ni serveur : tout tourne dans le navigateur, et seuls des noms d'ingrédients quittent la machine (vers les API gratuites TheMealDB et MyMemory).
 
@@ -94,10 +94,6 @@ npm run dev        # http://localhost:5173
 | `npm test`                        | tests (Vitest)                                            |
 | `npm run lint` / `npm run format` | ESLint / Prettier                                         |
 | `npm run check`                   | lint + types + tests (comme la CI)                        |
-
-## Déploiement
-
-Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui teste, build et publie sur GitHub Pages. À activer une fois dans **Settings → Pages → Source : GitHub Actions**.
 
 ## Licence
 

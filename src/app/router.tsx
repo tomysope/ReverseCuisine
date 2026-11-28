@@ -16,7 +16,7 @@ const ShoppingListPage = lazy(() =>
   import("@/features/shopping/ShoppingListPage").then((m) => ({ default: m.ShoppingListPage })),
 );
 
-// HashRouter : pas de configuration serveur nécessaire (GitHub Pages, fichier local…).
+// HashRouter : pas de configuration serveur nécessaire, quel que soit l'hébergement.
 export const router = createHashRouter([
   {
     element: <AppShell />,

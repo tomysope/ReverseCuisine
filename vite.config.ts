@@ -3,8 +3,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 
-// `base: "./"` + HashRouter : le build fonctionne aussi bien sur GitHub Pages
-// (https://<user>.github.io/<repo>/) qu'à la racine d'un domaine, sans configuration.
+// `base: "./"` + HashRouter : le build fonctionne dans n'importe quel sous-dossier
+// ou à la racine d'un domaine, sans configuration.
 export default defineConfig({
   base: "./",
   plugins: [react()],
