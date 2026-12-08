@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { CATALOG } from "@/data/catalog";
+import { canCook } from "@/features/recipes/equipment";
 import { selectOwnedKeys, useAppStore } from "@/store/useAppStore";
 import type { IngredientKey, Recipe } from "@/types";
 import {
@@ -19,6 +20,7 @@ export function usePlanner() {
   const planIds = useAppStore((s) => s.planIds);
   const fridge = useAppStore((s) => s.fridge);
   const overrides = useAppStore((s) => s.priceOverrides);
+  const equipment = useAppStore((s) => s.equipment);
   const { setPlanner, setPlan } = useAppStore.getState();
 
   const ctx: PricingContext = useMemo(
@@ -28,6 +30,8 @@ export function usePlanner() {
     }),
     [settings.useFridge, fridge, overrides],
   );
+  // Recettes faisables avec l'équipement possédé
+  const catalog = useMemo(() => CATALOG.filter((r) => canCook(r, equipment)), [equipment]);
   const sessions = useMemo(() => cookingSessions(settings), [settings]);
   const plan = useMemo(
     () => planIds.map((id) => byId.get(id)).filter((r): r is Recipe => !!r),
@@ -36,13 +40,16 @@ export function usePlanner() {
 
   const regenerate = useCallback(
     (next: PlannerSettings = useAppStore.getState().planner) => {
-      setPlan(generatePlan(CATALOG, next, ctx).map((r) => r.id));
+      setPlan(generatePlan(catalog, next, ctx).map((r) => r.id));
     },
-    [ctx, setPlan],
+    [catalog, ctx, setPlan],
   );
 
-  // Premier affichage, ou menu sauvegardé devenu incohérent : on (re)génère.
-  const valid = plan.length === sessions.length && plan.length === planIds.length;
+  // Premier affichage, ou menu sauvegardé devenu incohérent (réglages, équipement) : on (re)génère.
+  const valid =
+    plan.length === sessions.length &&
+    plan.length === planIds.length &&
+    plan.every((r) => canCook(r, equipment));
   useEffect(() => {
     if (!valid) regenerate();
   }, [valid, regenerate]);
@@ -56,7 +63,7 @@ export function usePlanner() {
   );
 
   const swap = (index: number) =>
-    setPlan(swapMeal(plan, index, CATALOG, settings, ctx).map((r) => r.id));
+    setPlan(swapMeal(plan, index, catalog, settings, ctx).map((r) => r.id));
 
   const needs = useMemo(
     () => (valid ? planNeeds(plan, sessions) : new Map<IngredientKey, number>()),
