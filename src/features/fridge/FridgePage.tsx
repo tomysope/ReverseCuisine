@@ -9,6 +9,7 @@ import {
   rankRecipes,
   type RankedRecipe,
 } from "@/features/recipes/matching";
+import { canCook } from "@/features/recipes/equipment";
 import { RecipeCard } from "@/features/recipes/RecipeCard";
 import { RecipeDialog } from "@/features/recipes/RecipeDialog";
 import { normalize, plural } from "@/lib/text";
@@ -32,7 +33,7 @@ const MISSING_OPTIONS = [
 ];
 
 export function FridgePage() {
-  const { fridge, urgent, hasBasics, onlineRecipes, favorites } = useAppStore();
+  const { fridge, urgent, hasBasics, onlineRecipes, favorites, equipment } = useAppStore();
   const [tab, setTab] = useState<Tab>("main");
   const [maxMissing, setMaxMissing] = useState(2);
   const [query, setQuery] = useState("");
@@ -51,7 +52,7 @@ export function FridgePage() {
       ...(source === "all" || source === "local" ? RECIPES : []),
       ...(source === "all" || source === "marmiton" ? MARMITON_RECIPES : []),
       ...(onlineRecipes && (source === "all" || source === "mealdb") ? online.recipes : []),
-    ];
+    ].filter((r) => canCook(r, equipment));
     const ctx = { owned, urgent: urgentKeys, basics: hasBasics, maxMissing };
     const ranked = rankRecipes(pool, ctx);
     const q = normalize(query);
@@ -76,6 +77,7 @@ export function FridgePage() {
     onlineRecipes,
     online.recipes,
     favorites,
+    equipment,
   ]);
 
   const total = lists.starter.length + lists.main.length + lists.dessert.length;

@@ -1,6 +1,7 @@
 import { RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { EmptyState, IconButton } from "@/components/ui";
+import { EquipmentPanel } from "@/features/recipes/EquipmentPanel";
 import { RecipeDialog } from "@/features/recipes/RecipeDialog";
 import { RecipeThumb } from "@/features/recipes/RecipeThumb";
 import { formatEuro, plural } from "@/lib/text";
@@ -46,6 +47,7 @@ export function BudgetPage() {
           onChange={update}
           onShuffle={() => regenerate()}
         />
+        <EquipmentPanel />
         <p className={styles.footnote}>
           Sel, poivre, huile et eau sont supposés au placard. Les prix sont des moyennes indicatives
           : clique sur un prix pour mettre celui de ton magasin.
@@ -64,7 +66,8 @@ export function BudgetPage() {
 
         {!plan.length ? (
           <EmptyState icon={<Sparkles />} title="Aucune recette possible">
-            Désactive « Recettes rapides » ou active « Soupes et salades » pour élargir le choix.
+            Désactive « Recettes rapides », active « Soupes et salades » ou vérifie ton équipement
+            pour élargir le choix.
           </EmptyState>
         ) : (
           <>

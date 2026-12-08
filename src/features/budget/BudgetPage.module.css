@@ -5,11 +5,19 @@
   align-items: start;
 }
 .side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   position: sticky;
   top: calc(var(--header-h) + 24px);
 }
+/* Colonne trop haute pour l'écran : elle défile avec la page. */
+@media (max-height: 1100px) {
+  .side {
+    position: static;
+  }
+}
 .footnote {
-  margin-top: 12px;
   font-size: 12.5px;
   color: var(--text-subtle);
 }
