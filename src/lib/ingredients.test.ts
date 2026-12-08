@@ -24,6 +24,6 @@ describe("rayons", () => {
   });
   it("donne un libellé lisible", () => {
     expect(ingredientLabel("oeuf")).toBe("Œufs");
-    expect(ingredientLabel("?chorizo")).toBe("chorizo");
+    expect(ingredientLabel("?chorizo")).toBe("Chorizo");
   });
 });

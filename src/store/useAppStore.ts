@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { DEFAULT_SETTINGS, type PlannerSettings } from "@/features/budget/settings";
 import type { PriceOverrides } from "@/features/budget/pricing";
+import { ALL_EQUIPMENT, type OwnedEquipment } from "@/features/recipes/equipment";
 import { resolveIngredient } from "@/lib/ingredients";
 import { normalize, uid } from "@/lib/text";
 import type { IngredientKey, Recipe, ShoppingItem } from "@/types";
@@ -12,6 +13,8 @@ export interface AppState {
   urgent: string[];
   hasBasics: boolean;
   onlineRecipes: boolean;
+  /** Appareils de cuisson possédés : les recettes qui en demandent un autre sont masquées. */
+  equipment: OwnedEquipment;
   favorites: Record<string, Recipe>;
   // Liste de courses
   shopping: ShoppingItem[];
@@ -26,6 +29,7 @@ export interface AppState {
   restoreFridge: (fridge: string[], urgent: string[]) => void;
   setPreference: (patch: Partial<Pick<AppState, "hasBasics" | "onlineRecipes">>) => void;
   toggleFavorite: (recipe: Recipe) => boolean;
+  setEquipment: (patch: Partial<OwnedEquipment>) => void;
 
   addToShopping: (items: { name: string; qty?: string }[]) => number;
   toggleShopping: (id: string) => void;
@@ -51,6 +55,7 @@ export const useAppStore = create<AppState>()(
       urgent: [],
       hasBasics: true,
       onlineRecipes: true,
+      equipment: ALL_EQUIPMENT,
       favorites: {},
       shopping: [],
       planner: DEFAULT_SETTINGS,
@@ -82,6 +87,7 @@ export const useAppStore = create<AppState>()(
         })),
       restoreFridge: (fridge, urgent) => set({ fridge, urgent }),
       setPreference: (patch) => set(patch),
+      setEquipment: (patch) => set((s) => ({ equipment: { ...s.equipment, ...patch } })),
       toggleFavorite: (recipe) => {
         const favorites = { ...get().favorites };
         const added = !favorites[recipe.id];

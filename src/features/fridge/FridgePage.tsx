@@ -1,6 +1,7 @@
 import { CakeSlice, CookingPot, Refrigerator, Salad, SearchX, Star } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button, EmptyState, Segmented } from "@/components/ui";
+import { MARMITON_RECIPES } from "@/data/marmiton";
 import { RECIPES } from "@/data/recipes";
 import {
   compareMatches,
@@ -8,6 +9,7 @@ import {
   rankRecipes,
   type RankedRecipe,
 } from "@/features/recipes/matching";
+import { canCook } from "@/features/recipes/equipment";
 import { RecipeCard } from "@/features/recipes/RecipeCard";
 import { RecipeDialog } from "@/features/recipes/RecipeDialog";
 import { normalize, plural } from "@/lib/text";
@@ -20,7 +22,7 @@ import { useOnlineRecipes } from "./useOnlineRecipes";
 import styles from "./FridgePage.module.css";
 
 type Tab = "starter" | "main" | "dessert" | "favorites";
-type Source = "all" | "local" | "mealdb";
+type Source = "all" | "local" | "marmiton" | "mealdb";
 
 const MISSING_OPTIONS = [
   { value: 0, label: "0", title: "Seulement ce que je peux faire tout de suite" },
@@ -31,7 +33,7 @@ const MISSING_OPTIONS = [
 ];
 
 export function FridgePage() {
-  const { fridge, urgent, hasBasics, onlineRecipes, favorites } = useAppStore();
+  const { fridge, urgent, hasBasics, onlineRecipes, favorites, equipment } = useAppStore();
   const [tab, setTab] = useState<Tab>("main");
   const [maxMissing, setMaxMissing] = useState(2);
   const [query, setQuery] = useState("");
@@ -47,9 +49,10 @@ export function FridgePage() {
 
   const lists = useMemo(() => {
     const pool = [
-      ...(source !== "mealdb" ? RECIPES : []),
-      ...(onlineRecipes && source !== "local" ? online.recipes : []),
-    ];
+      ...(source === "all" || source === "local" ? RECIPES : []),
+      ...(source === "all" || source === "marmiton" ? MARMITON_RECIPES : []),
+      ...(onlineRecipes && (source === "all" || source === "mealdb") ? online.recipes : []),
+    ].filter((r) => canCook(r, equipment));
     const ctx = { owned, urgent: urgentKeys, basics: hasBasics, maxMissing };
     const ranked = rankRecipes(pool, ctx);
     const q = normalize(query);
@@ -74,6 +77,7 @@ export function FridgePage() {
     onlineRecipes,
     online.recipes,
     favorites,
+    equipment,
   ]);
 
   const total = lists.starter.length + lists.main.length + lists.dessert.length;
@@ -140,7 +144,7 @@ export function FridgePage() {
                 options={MISSING_OPTIONS}
               />
             </label>
-            {onlineRecipes && (
+            {(onlineRecipes || MARMITON_RECIPES.length > 0) && (
               <select
                 className={styles.select}
                 value={source}
@@ -149,7 +153,8 @@ export function FridgePage() {
               >
                 <option value="all">Toutes sources</option>
                 <option value="local">Recettes françaises</option>
-                <option value="mealdb">Recettes du monde</option>
+                {MARMITON_RECIPES.length > 0 && <option value="marmiton">Marmiton</option>}
+                {onlineRecipes && <option value="mealdb">Recettes du monde</option>}
               </select>
             )}
           </div>

@@ -15,7 +15,7 @@ export const resolveIngredient = (text: string) => bestAliasMatch(text, ALIASES)
 export const isBasic = (key: string): key is keyof typeof BASICS => key in BASICS;
 
 export function ingredientLabel(key: RecipeIngredient["key"]): string {
-  if (key.startsWith("?")) return key.slice(1);
+  if (key.startsWith("?")) return key.charAt(1).toUpperCase() + key.slice(2);
   if (isBasic(key)) return BASICS[key];
   return INGREDIENTS[key as keyof typeof INGREDIENTS]?.label ?? key;
 }

@@ -4,6 +4,7 @@ import { Button, Panel, Switch } from "@/components/ui";
 import { AISLES, INGREDIENTS } from "@/data/ingredients";
 import { INGREDIENT_SUGGESTIONS as SUGGESTIONS, resolveIngredient } from "@/lib/ingredients";
 import { plural } from "@/lib/text";
+import { EquipmentPanel } from "@/features/recipes/EquipmentPanel";
 import { selectOwnedKeys, useAppStore } from "@/store/useAppStore";
 import { toast } from "@/store/useToast";
 import type { IngredientKey } from "@/types";
@@ -138,6 +139,8 @@ export function FridgePanel() {
           hint="En ligne via TheMealDB, en anglais"
         />
       </Panel>
+
+      <EquipmentPanel />
 
       <Panel title="Ajouter par rayon" padded={false}>
         <div className={styles.aisles}>

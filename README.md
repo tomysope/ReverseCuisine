@@ -77,6 +77,22 @@ Le problème : choisir N recettes (une par repas) qui minimisent le coût des co
 
 Les prix (`src/data/prices.ts`) sont des **moyennes indicatives** de supermarché, et chaque prix est modifiable dans l'interface. Les enseignes n'ont pas d'API publique et interdisent le scraping. Piste d'évolution : [Open Prices](https://prices.openfoodfacts.org), une base de prix ouverte et collaborative.
 
+## Récupération de recettes (Marmiton)
+
+Un script Node récupère les recettes Marmiton dont le **nom ou les tags** contiennent un terme (par défaut « étudiant »), avec leurs ingrédients :
+
+```bash
+npm run scrape:marmiton
+npm run scrape:marmiton -- --term "pas cher"   # autre terme
+```
+
+- **Source des données :** le bloc JSON-LD `schema.org/Recipe` des pages, plus stable que le HTML.
+- **Collecte respectueuse :** chaque URL est vérifiée contre le `robots.txt`, une seule requête toutes les 2 s avec un User-Agent identifiable. Les URLs candidates viennent de la 1re page de recherche et des sitemaps publiés pour les robots ; la pagination de la recherche, interdite, n'est pas utilisée.
+- **Données gardées :** seulement des faits (nom, ingrédients, portions, temps, catégorie) et le lien source. Ni étapes ni photos.
+- **Pas de republication :** le résultat (`scripts/marmiton/output/`) est ignoré par git.
+
+**Dans l'appli**, ces recettes apparaissent automatiquement : filtre de source « Marmiton » sur la page Frigo, et dans le menu budget pour les plats principaux dont tous les ingrédients ont un prix connu. Les lignes d'ingrédients en texte libre sont converties au format de l'appli (`src/features/recipes/marmitonImport.ts`) : quantité normalisée (« 2 cuillères à soupe » → « 2 c. à s. ») et ingrédient reconnu par son nom principal (« thon à l'huile d'olive » → thon). La préparation n'est pas récupérée : la fiche renvoie vers Marmiton. Sans fichiers récupérés (CI, clone neuf), l'appli fonctionne simplement sans ces recettes.
+
 ## Démarrer
 
 Prérequis : Node.js 20+ (voir `.nvmrc`).
@@ -94,6 +110,7 @@ npm run dev        # http://localhost:5173
 | `npm test`                        | tests (Vitest)                                            |
 | `npm run lint` / `npm run format` | ESLint / Prettier                                         |
 | `npm run check`                   | lint + types + tests (comme la CI)                        |
+| `npm run scrape:marmiton`         | récupère les recettes Marmiton (voir plus haut)           |
 
 ## Licence
 

@@ -54,7 +54,17 @@ export function RecipeCard({
             </>
           ) : (
             <>
-              <Clock /> {recipe.minutes} min <Users /> {recipe.servings}
+              {recipe.minutes !== undefined && (
+                <>
+                  <Clock /> {recipe.minutes} min
+                </>
+              )}
+              {recipe.servings !== undefined && (
+                <>
+                  <Users /> {recipe.servings}
+                </>
+              )}
+              {recipe.source === "marmiton" && <span className={styles.source}>Marmiton</span>}
             </>
           )}
         </p>
