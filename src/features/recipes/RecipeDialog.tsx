@@ -178,7 +178,7 @@ function RecipeDetail({
                   <span className={styles.check}>{have ? <Check /> : null}</span>
                   <span className={styles.name}>
                     {label}
-                    {recipe.source === "marmiton" ? (
+                    {recipe.source === "marmiton" || recipe.source === "custom" ? (
                       // Ligne d'origine : plus parlante que la quantité normalisée (« 1 boîte de pulpe »)
                       raw &&
                       normalize(raw) !== normalize(label) && (
