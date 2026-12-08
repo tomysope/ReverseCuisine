@@ -12,6 +12,9 @@ const FridgePage = lazy(() =>
 const BudgetPage = lazy(() =>
   import("@/features/budget/BudgetPage").then((m) => ({ default: m.BudgetPage })),
 );
+const RecipesPage = lazy(() =>
+  import("@/features/recipes/RecipesPage").then((m) => ({ default: m.RecipesPage })),
+);
 const ShoppingListPage = lazy(() =>
   import("@/features/shopping/ShoppingListPage").then((m) => ({ default: m.ShoppingListPage })),
 );
@@ -25,6 +28,7 @@ export const router = createHashRouter([
       { index: true, element: <HomePage /> },
       { path: "frigo", element: <FridgePage /> },
       { path: "menu", element: <BudgetPage /> },
+      { path: "recettes", element: <RecipesPage /> },
       { path: "liste", element: <ShoppingListPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

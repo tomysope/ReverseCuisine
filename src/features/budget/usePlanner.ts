@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
-import { CATALOG } from "@/data/catalog";
 import { canCook } from "@/features/recipes/equipment";
+import { useCatalog } from "@/features/recipes/useCatalog";
 import { selectOwnedKeys, useAppStore } from "@/store/useAppStore";
 import type { IngredientKey, Recipe } from "@/types";
 import {
@@ -11,8 +11,6 @@ import {
   type PlannerSettings,
 } from "./planner";
 import { totalCost, type PricingContext } from "./pricing";
-
-const byId = new Map(CATALOG.map((r) => [r.id, r]));
 
 /** État du menu de la semaine + actions (régénérer, changer un repas, modifier les réglages). */
 export function usePlanner() {
@@ -31,11 +29,13 @@ export function usePlanner() {
     [settings.useFridge, fridge, overrides],
   );
   // Recettes faisables avec l'équipement possédé
-  const catalog = useMemo(() => CATALOG.filter((r) => canCook(r, equipment)), [equipment]);
+  const all = useCatalog();
+  const byId = useMemo(() => new Map(all.map((r) => [r.id, r])), [all]);
+  const catalog = useMemo(() => all.filter((r) => canCook(r, equipment)), [all, equipment]);
   const sessions = useMemo(() => cookingSessions(settings), [settings]);
   const plan = useMemo(
     () => planIds.map((id) => byId.get(id)).filter((r): r is Recipe => !!r),
-    [planIds],
+    [planIds, byId],
   );
 
   const regenerate = useCallback(

@@ -1,8 +1,6 @@
 import { CakeSlice, CookingPot, Refrigerator, Salad, SearchX, Star } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button, EmptyState, Segmented } from "@/components/ui";
-import { MARMITON_RECIPES } from "@/data/marmiton";
-import { RECIPES } from "@/data/recipes";
 import {
   compareMatches,
   matchRecipe,
@@ -12,6 +10,7 @@ import {
 import { canCook } from "@/features/recipes/equipment";
 import { RecipeCard } from "@/features/recipes/RecipeCard";
 import { RecipeDialog } from "@/features/recipes/RecipeDialog";
+import { useCatalog } from "@/features/recipes/useCatalog";
 import { normalize, plural } from "@/lib/text";
 import { cachedTranslation } from "@/services/translate";
 import { selectOwnedKeys, useAppStore } from "@/store/useAppStore";
@@ -22,7 +21,9 @@ import { useOnlineRecipes } from "./useOnlineRecipes";
 import styles from "./FridgePage.module.css";
 
 type Tab = "starter" | "main" | "dessert" | "favorites";
-type Source = "all" | "local" | "marmiton" | "mealdb";
+type Source = "all" | "local" | "marmiton" | "custom" | "mealdb";
+
+const sourceOf = (r: Recipe) => r.source ?? "local";
 
 const MISSING_OPTIONS = [
   { value: 0, label: "0", title: "Seulement ce que je peux faire tout de suite" },
@@ -43,14 +44,16 @@ export function FridgePage() {
   const owned = useMemo(() => selectOwnedKeys(fridge), [fridge]);
   const urgentKeys = useMemo(() => selectOwnedKeys(urgent), [urgent]);
   const online = useOnlineRecipes(owned, onlineRecipes);
+  const catalog = useCatalog();
+  const hasMarmiton = catalog.some((r) => r.source === "marmiton");
+  const hasCustom = catalog.some((r) => r.source === "custom");
 
   const titleOf = (r: Recipe) =>
     r.source === "mealdb" ? (cachedTranslation(r)?.name ?? r.name) : r.name;
 
   const lists = useMemo(() => {
     const pool = [
-      ...(source === "all" || source === "local" ? RECIPES : []),
-      ...(source === "all" || source === "marmiton" ? MARMITON_RECIPES : []),
+      ...catalog.filter((r) => source === "all" || sourceOf(r) === source),
       ...(onlineRecipes && (source === "all" || source === "mealdb") ? online.recipes : []),
     ].filter((r) => canCook(r, equipment));
     const ctx = { owned, urgent: urgentKeys, basics: hasBasics, maxMissing };
@@ -78,6 +81,7 @@ export function FridgePage() {
     online.recipes,
     favorites,
     equipment,
+    catalog,
   ]);
 
   const total = lists.starter.length + lists.main.length + lists.dessert.length;
@@ -144,7 +148,7 @@ export function FridgePage() {
                 options={MISSING_OPTIONS}
               />
             </label>
-            {(onlineRecipes || MARMITON_RECIPES.length > 0) && (
+            {(onlineRecipes || hasMarmiton || hasCustom) && (
               <select
                 className={styles.select}
                 value={source}
@@ -153,7 +157,8 @@ export function FridgePage() {
               >
                 <option value="all">Toutes sources</option>
                 <option value="local">Recettes françaises</option>
-                {MARMITON_RECIPES.length > 0 && <option value="marmiton">Marmiton</option>}
+                {hasMarmiton && <option value="marmiton">Marmiton</option>}
+                {hasCustom && <option value="custom">Mes recettes</option>}
                 {onlineRecipes && <option value="mealdb">Recettes du monde</option>}
               </select>
             )}
