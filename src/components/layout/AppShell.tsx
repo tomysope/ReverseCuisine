@@ -1,4 +1,4 @@
-import { Home, ListChecks, Refrigerator, Wallet } from "lucide-react";
+import { BookOpen, Home, ListChecks, Refrigerator, Wallet } from "lucide-react";
 import { Suspense, useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui";
@@ -10,6 +10,7 @@ const NAV = [
   { to: "/", label: "Accueil", icon: Home, end: true },
   { to: "/frigo", label: "Frigo", icon: Refrigerator },
   { to: "/menu", label: "Menu budget", icon: Wallet },
+  { to: "/recettes", label: "Recettes", icon: BookOpen },
   { to: "/liste", label: "Courses", icon: ListChecks },
 ];
 

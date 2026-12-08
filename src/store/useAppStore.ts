@@ -16,6 +16,10 @@ export interface AppState {
   /** Appareils de cuisson possédés : les recettes qui en demandent un autre sont masquées. */
   equipment: OwnedEquipment;
   favorites: Record<string, Recipe>;
+  /** Recettes créées par l'utilisateur. */
+  customRecipes: Recipe[];
+  /** Recettes intégrées ou Marmiton que l'utilisateur a supprimées (masquées). */
+  hiddenRecipes: string[];
   // Liste de courses
   shopping: ShoppingItem[];
   // Menu petit budget
@@ -30,6 +34,12 @@ export interface AppState {
   setPreference: (patch: Partial<Pick<AppState, "hasBasics" | "onlineRecipes">>) => void;
   toggleFavorite: (recipe: Recipe) => boolean;
   setEquipment: (patch: Partial<OwnedEquipment>) => void;
+  /** Ajoute une recette perso, ou la remplace si elle existe déjà (même id). */
+  saveRecipe: (recipe: Recipe) => void;
+  /** Supprime une recette perso, ou masque une recette intégrée. */
+  deleteRecipe: (recipe: Recipe) => void;
+  /** Annule `deleteRecipe`. */
+  restoreRecipe: (recipe: Recipe) => void;
 
   addToShopping: (items: { name: string; qty?: string }[]) => number;
   toggleShopping: (id: string) => void;
@@ -57,6 +67,8 @@ export const useAppStore = create<AppState>()(
       onlineRecipes: true,
       equipment: ALL_EQUIPMENT,
       favorites: {},
+      customRecipes: [],
+      hiddenRecipes: [],
       shopping: [],
       planner: DEFAULT_SETTINGS,
       planIds: [],
@@ -88,6 +100,24 @@ export const useAppStore = create<AppState>()(
       restoreFridge: (fridge, urgent) => set({ fridge, urgent }),
       setPreference: (patch) => set(patch),
       setEquipment: (patch) => set((s) => ({ equipment: { ...s.equipment, ...patch } })),
+      saveRecipe: (recipe) =>
+        set((s) => {
+          const i = s.customRecipes.findIndex((r) => r.id === recipe.id);
+          const customRecipes = [...s.customRecipes];
+          if (i >= 0) customRecipes[i] = recipe;
+          else customRecipes.push(recipe);
+          return { customRecipes };
+        }),
+      deleteRecipe: (recipe) =>
+        set((s) =>
+          recipe.source === "custom"
+            ? { customRecipes: s.customRecipes.filter((r) => r.id !== recipe.id) }
+            : { hiddenRecipes: [...new Set([...s.hiddenRecipes, recipe.id])] },
+        ),
+      restoreRecipe: (recipe) =>
+        recipe.source === "custom"
+          ? get().saveRecipe(recipe)
+          : set((s) => ({ hiddenRecipes: s.hiddenRecipes.filter((id) => id !== recipe.id) })),
       toggleFavorite: (recipe) => {
         const favorites = { ...get().favorites };
         const added = !favorites[recipe.id];
